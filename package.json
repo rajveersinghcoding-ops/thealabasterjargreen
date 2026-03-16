@@ -1,0 +1,18 @@
+{
+  "name": "alabasterjarwokringwebsite",
+  "version": "1.0.0",
+  "description": "A professional website for The Alabaster Jar, a 501(c)(3) international nonprofit organization working to end human trafficking and restore survivors through the healing love of Christ.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "nodemailer": "^8.0.2"
+  }
+}

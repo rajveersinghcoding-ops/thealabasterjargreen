@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet the leadership team of The Alabaster Jar and learn about the people guiding rescue, restoration, and prevention efforts.">
+  <title>Leadership | The Alabaster Jar</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='18' y='12' width='64' height='76' rx='18' fill='%232C676D'/><path d='M34 26h32v8H34zm6 14h20c8.8 0 16 7.2 16 16v6c0 12.2-9.8 22-22 22h-2c-12.2 0-22-9.8-22-22v-6c0-8.8 7.2-16 16-16z' fill='%23D4A574'/></svg>">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .leadership-card {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(249, 244, 238, 0.96) 100%);
+      box-shadow: 0 20px 36px -28px rgba(44, 44, 44, 0.26);
+      text-align: left;
+      padding: 0;
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+      font: inherit;
+      color: inherit;
+    }
+
+    .leadership-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(76, 148, 111, 0.36);
+      box-shadow:
+        0 28px 42px -26px rgba(44, 44, 44, 0.34),
+        0 0 32px rgba(76, 148, 111, 0.12);
+    }
+
+    .leadership-card-media {
+      display: block;
+      height: 280px;
+      overflow: hidden;
+      background: #d7ddd8;
+    }
+
+    .leadership-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform var(--transition-medium);
+    }
+
+    .leadership-card:hover .leadership-card-media img {
+      transform: scale(1.04);
+    }
+
+    .leadership-card-body {
+      display: block;
+      padding: 1rem 1rem 1.2rem;
+    }
+
+    .leadership-card-name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.95rem;
+      line-height: 1.12;
+      color: var(--color-charcoal);
+      margin-bottom: 0.42rem;
+    }
+
+    .leadership-card-role {
+      display: block;
+      color: #3f866d;
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .leadership-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2200;
+      display: none;
+    }
+
+    .leadership-modal.is-open {
+      display: block;
+    }
+
+    .leadership-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 16, 18, 0.58);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+
+    .leadership-modal-panel {
+      position: relative;
+      width: min(92vw, 980px);
+      margin: min(12vh, 90px) auto;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 243, 237, 0.98) 100%);
+      box-shadow: 0 42px 64px -32px rgba(0, 0, 0, 0.46);
+      overflow: hidden;
+    }
+
+    .leadership-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(32, 40, 42, 0.12);
+      background: rgba(255, 255, 255, 0.88);
+      color: #233235;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .leadership-modal-content {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      min-height: 470px;
+    }
+
+    .leadership-modal-details {
+      padding: 2rem 2.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .leadership-modal-name {
+      margin-bottom: 0.55rem;
+      color: var(--color-charcoal);
+    }
+
+    .leadership-modal-role {
+      margin: 0 0 0.5rem;
+      color: #3f866d;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .leadership-modal-since {
+      margin: 0 0 1rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #8e734c;
+      font-weight: 700;
+    }
+
+    .leadership-modal-bio {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: var(--color-text);
+    }
+
+    .leadership-modal-visual {
+      background: #d5ddd8;
+      overflow: hidden;
+    }
+
+    .leadership-modal-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    body.leadership-modal-open {
+      overflow: hidden;
+    }
+
+    @media (max-width: 1100px) {
+      .leadership-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .leadership-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .leadership-modal-content {
+        grid-template-columns: 1fr;
+      }
+
+      .leadership-modal-visual {
+        min-height: 320px;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .leadership-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .leadership-card-media {
+        height: 250px;
+      }
+
+      .leadership-modal-panel {
+        width: calc(100vw - 1rem);
+        margin: 0.5rem auto;
+      }
+
+      .leadership-modal-details {
+        padding: 1.35rem 1.2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">AJ</div>
+        <div>
+          <div class="logo-text">The Alabaster Jar</div>
+          <div class="logo-tagline">Being the fragrance of Christ</div>
+        </div>
+      </a>
+
+      <button class="mobile-menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav">
+        <ul class="nav-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><a href="cyber-intelligence.html">Cyber Intelligence</a></li>
+          <li><a href="storefront.html">Book House</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="get-involved.html">Get Involved</a></li>
+        </ul>
+        <a href="donate.html" class="nav-cta">Give</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero" style="position: relative; overflow: hidden;">
+    <div class="hero-bg-image"
+      style="background-image: url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2000&auto=format&fit=crop'); opacity: 1; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center;">
+    </div>
+    <div class="hero-overlay" style="background: linear-gradient(to bottom, rgba(16,39,41,0.5), rgba(16,39,41,0.76)); position: absolute; inset: 0;"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <span class="hero-eyebrow" style="background: rgba(255,255,255,0.2); color: #fff;">Our Leadership</span>
+      <h1 style="color: #fff;">Leadership Team</h1>
+      <p class="lead" style="color: rgba(255,255,255,0.92);">Meet the people serving behind the mission with strategy, compassion, and steadfast commitment.</p>
+    </div>
+    <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 100px; background: linear-gradient(to bottom, transparent, var(--color-warm-white));"></div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">20 Team Members</span>
+        <p>Each profile opens with role details, tenure, and a short introduction.</p>
+      </div>
+
+      <div class="leadership-grid">
+        <button type="button" class="leadership-card fade-in" data-member-name="Daniel Carter" data-member-role="Cybersecurity Director" data-member-since="With us since 2021" data-member-bio="Daniel leads cyber intelligence architecture and digital safeguarding strategies, helping the team identify threat patterns and support prevention efforts with speed and precision." data-member-image="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=900&auto=format&fit=crop" alt="Daniel Carter"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Daniel Carter</span><span class="leadership-card-role">Cybersecurity Director</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Grace Holloway" data-member-role="Clinical Health Director" data-member-since="With us since 2019" data-member-bio="Grace oversees trauma-informed health strategy, ensuring survivors receive holistic care pathways that honor dignity, recovery, and sustainable long-term healing." data-member-image="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=900&auto=format&fit=crop" alt="Grace Holloway"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Grace Holloway</span><span class="leadership-card-role">Clinical Health Director</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Naomi Brooks" data-member-role="Wellness Coach" data-member-since="With us since 2022" data-member-bio="Naomi equips survivors and volunteers with practical wellness rhythms, emotional resilience practices, and restorative coaching for day-to-day stability." data-member-image="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?q=80&w=900&auto=format&fit=crop" alt="Naomi Brooks"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Naomi Brooks</span><span class="leadership-card-role">Wellness Coach</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Samuel Whitaker" data-member-role="President" data-member-since="With us since 2017" data-member-bio="Samuel guides organizational vision, strategic partnerships, and long-term expansion while keeping mission integrity and survivor dignity at the center of every decision." data-member-image="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=900&auto=format&fit=crop" alt="Samuel Whitaker"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Samuel Whitaker</span><span class="leadership-card-role">President</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Olivia Bennett" data-member-role="Partnerships Director" data-member-since="With us since 2020" data-member-bio="Olivia develops church, nonprofit, and business collaborations that increase mission reach and convert support into measurable survivor impact." data-member-image="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=900&auto=format&fit=crop" alt="Olivia Bennett"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Olivia Bennett</span><span class="leadership-card-role">Partnerships Director</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Micah Reynolds" data-member-role="Prayer Network Coordinator" data-member-since="With us since 2018" data-member-bio="Micah coordinates prayer rhythms across partner communities and keeps spiritual support integrated with frontline care and operational milestones." data-member-image="https://images.unsplash.com/photo-1504593811423-6dd665756598?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?q=80&w=900&auto=format&fit=crop" alt="Micah Reynolds"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Micah Reynolds</span><span class="leadership-card-role">Prayer Network Coordinator</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Elena Foster" data-member-role="Survivor Care Lead" data-member-since="With us since 2023" data-member-bio="Elena leads survivor care coordination, ensuring each individual journey receives consistent support, safety planning, and restorative next steps." data-member-image="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=900&auto=format&fit=crop" alt="Elena Foster"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Elena Foster</span><span class="leadership-card-role">Survivor Care Lead</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Jordan Hayes" data-member-role="Outreach &amp; Advocacy Lead" data-member-since="With us since 2021" data-member-bio="Jordan drives awareness campaigns and advocacy initiatives that mobilize communities and equip supporters with practical action pathways." data-member-image="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=900&auto=format&fit=crop" alt="Jordan Hayes"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Jordan Hayes</span><span class="leadership-card-role">Outreach &amp; Advocacy Lead</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Liam Porter" data-member-role="Operations Director" data-member-since="With us since 2016" data-member-bio="Liam manages operational systems, logistics, and internal planning frameworks so teams can execute with excellence in complex field environments." data-member-image="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=900&auto=format&fit=crop" alt="Liam Porter"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Liam Porter</span><span class="leadership-card-role">Operations Director</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Ava Sinclair" data-member-role="Community Response Manager" data-member-since="With us since 2020" data-member-bio="Ava aligns local response networks and referral pathways, helping communities move from awareness to practical survivor-safe response." data-member-image="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=900&auto=format&fit=crop" alt="Ava Sinclair"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Ava Sinclair</span><span class="leadership-card-role">Community Response Manager</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Ethan Clarke" data-member-role="Legal Affairs Advisor" data-member-since="With us since 2018" data-member-bio="Ethan provides legal guidance for policy, compliance, and partner processes, helping protect both survivors and organizational integrity." data-member-image="https://images.unsplash.com/photo-1463453091185-61582044d556?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1463453091185-61582044d556?q=80&w=900&auto=format&fit=crop" alt="Ethan Clarke"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Ethan Clarke</span><span class="leadership-card-role">Legal Affairs Advisor</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Sofia Morales" data-member-role="Restoration Program Manager" data-member-since="With us since 2019" data-member-bio="Sofia designs restoration pathways that integrate life skills, education, and practical support for sustainable re-entry and long-term growth." data-member-image="https://images.unsplash.com/photo-1545996124-0501ebae84d0?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1545996124-0501ebae84d0?q=80&w=900&auto=format&fit=crop" alt="Sofia Morales"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Sofia Morales</span><span class="leadership-card-role">Restoration Program Manager</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Noah Bennett" data-member-role="Data Intelligence Analyst" data-member-since="With us since 2022" data-member-bio="Noah converts operational and cyber data into actionable insights, strengthening prevention strategy and response decisions across teams." data-member-image="https://images.unsplash.com/photo-1521119989659-a83eee488004?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1521119989659-a83eee488004?q=80&w=900&auto=format&fit=crop" alt="Noah Bennett"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Noah Bennett</span><span class="leadership-card-role">Data Intelligence Analyst</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Chloe Warren" data-member-role="Donor Relations Manager" data-member-since="With us since 2021" data-member-bio="Chloe supports donor journeys with transparency and care, ensuring every contribution is connected to mission impact and clear reporting." data-member-image="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=900&auto=format&fit=crop" alt="Chloe Warren"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Chloe Warren</span><span class="leadership-card-role">Donor Relations Manager</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Caleb Turner" data-member-role="Field Training Coordinator" data-member-since="With us since 2017" data-member-bio="Caleb equips field teams with scenario-based training and readiness practices for safer interventions and stronger cross-team response." data-member-image="https://images.unsplash.com/photo-1525134479668-1bee5c7c6845?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1525134479668-1bee5c7c6845?q=80&w=900&auto=format&fit=crop" alt="Caleb Turner"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Caleb Turner</span><span class="leadership-card-role">Field Training Coordinator</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Maya Thompson" data-member-role="Family Reintegration Lead" data-member-since="With us since 2020" data-member-bio="Maya helps families and support systems prepare for healthy reintegration through guided planning, mediation, and ongoing support." data-member-image="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=900&auto=format&fit=crop" alt="Maya Thompson"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Maya Thompson</span><span class="leadership-card-role">Family Reintegration Lead</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Benjamin Cole" data-member-role="Risk &amp; Compliance Officer" data-member-since="With us since 2018" data-member-bio="Benjamin oversees compliance and risk frameworks so mission expansion remains responsible, transparent, and aligned with best practices." data-member-image="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?q=80&w=900&auto=format&fit=crop" alt="Benjamin Cole"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Benjamin Cole</span><span class="leadership-card-role">Risk &amp; Compliance Officer</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Isabella Reed" data-member-role="Strategic Initiatives Lead" data-member-since="With us since 2022" data-member-bio="Isabella leads strategic pilots and innovation initiatives that expand mission capacity and improve collaboration between programs." data-member-image="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=900&auto=format&fit=crop" alt="Isabella Reed"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Isabella Reed</span><span class="leadership-card-role">Strategic Initiatives Lead</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Lucas Grant" data-member-role="Communications Director" data-member-since="With us since 2016" data-member-bio="Lucas shapes communication strategy, storytelling, and public messaging to communicate impact with clarity and integrity." data-member-image="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=900&auto=format&fit=crop" alt="Lucas Grant"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Lucas Grant</span><span class="leadership-card-role">Communications Director</span></span>
+        </button>
+
+        <button type="button" class="leadership-card fade-in" data-member-name="Harper Quinn" data-member-role="Volunteer Mobilization Lead" data-member-since="With us since 2024" data-member-bio="Harper organizes volunteer pathways and coaching systems so supporters can serve effectively in roles that match their gifts and capacity." data-member-image="https://images.unsplash.com/photo-1526510747491-58f928ec870f?q=80&w=900&auto=format&fit=crop">
+          <span class="leadership-card-media"><img src="https://images.unsplash.com/photo-1526510747491-58f928ec870f?q=80&w=900&auto=format&fit=crop" alt="Harper Quinn"></span>
+          <span class="leadership-card-body"><span class="leadership-card-name">Harper Quinn</span><span class="leadership-card-role">Volunteer Mobilization Lead</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="leadership-modal" id="leadership-modal" aria-hidden="true">
+    <div class="leadership-modal-backdrop" data-leadership-close></div>
+    <div class="leadership-modal-panel" role="dialog" aria-modal="true" aria-labelledby="leadership-modal-name">
+      <button type="button" class="leadership-modal-close" aria-label="Close profile" data-leadership-close>&times;</button>
+      <div class="leadership-modal-content">
+        <div class="leadership-modal-details">
+          <h3 id="leadership-modal-name" class="leadership-modal-name">Name</h3>
+          <p id="leadership-modal-role" class="leadership-modal-role">Designation</p>
+          <p id="leadership-modal-since" class="leadership-modal-since">With us since 20XX</p>
+          <p id="leadership-modal-bio" class="leadership-modal-bio">Team profile description appears here.</p>
+        </div>
+        <div class="leadership-modal-visual">
+          <img id="leadership-modal-image" src="" alt="Leadership profile image">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">
+            <div class="logo-icon">AJ</div>
+            <div>
+              <div class="logo-text">The Alabaster Jar</div>
+            </div>
+          </a>
+          <p>A 501(c)(3) international nonprofit organization working to end human trafficking and restore survivors through the healing love of Christ.</p>
+        </div>
+
+        <div class="footer-nav">
+          <h4>About</h4>
+          <ul>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="about.html#mission">Mission &amp; Vision</a></li>
+            <li><a href="about.html#values">Core Values</a></li>
+            <li><a href="leadership.html">Leadership</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav">
+          <h4>Programs</h4>
+          <ul>
+            <li><a href="cyber-intelligence.html">Cyber Intelligence</a></li>
+            <li><a href="programs.html#rescue">Rescue &amp; Recovery</a></li>
+            <li><a href="programs.html#restoration">Restoration</a></li>
+            <li><a href="storefront.html">Book House</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav">
+          <h4>Get Involved</h4>
+          <ul>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="donate.html">Donate</a></li>
+            <li><a href="get-involved.html#volunteer">Volunteer</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 The Alabaster Jar. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook">f</a>
+          <a href="#" class="social-link" aria-label="Instagram">ig</a>
+          <a href="#" class="social-link" aria-label="Twitter">x</a>
+          <a href="#" class="social-link" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      const modal = document.getElementById('leadership-modal');
+      const cards = document.querySelectorAll('[data-member-name]');
+
+      if (!modal || cards.length === 0) {
+        return;
+      }
+
+      const nameEl = document.getElementById('leadership-modal-name');
+      const roleEl = document.getElementById('leadership-modal-role');
+      const sinceEl = document.getElementById('leadership-modal-since');
+      const bioEl = document.getElementById('leadership-modal-bio');
+      const imageEl = document.getElementById('leadership-modal-image');
+
+      function openModal(card) {
+        const name = card.getAttribute('data-member-name') || '';
+        const role = card.getAttribute('data-member-role') || '';
+        const since = card.getAttribute('data-member-since') || '';
+        const bio = card.getAttribute('data-member-bio') || '';
+        const image = card.getAttribute('data-member-image') || '';
+
+        nameEl.textContent = name;
+        roleEl.textContent = role;
+        sinceEl.textContent = since;
+        bioEl.textContent = bio;
+        imageEl.src = image;
+        imageEl.alt = name;
+
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('leadership-modal-open');
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('leadership-modal-open');
+      }
+
+      cards.forEach(card => {
+        card.addEventListener('click', () => openModal(card));
+      });
+
+      modal.addEventListener('click', event => {
+        if (event.target.hasAttribute('data-leadership-close')) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

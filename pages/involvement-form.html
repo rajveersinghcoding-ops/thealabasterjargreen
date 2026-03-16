@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Complete the Alabaster Jar involvement form to volunteer, join the prayer network, partner, or become an advocate.">
+  <title>Get Involved Form | The Alabaster Jar</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='18' y='12' width='64' height='76' rx='18' fill='%232C676D'/><path d='M34 26h32v8H34zm6 14h20c8.8 0 16 7.2 16 16v6c0 12.2-9.8 22-22 22h-2c-12.2 0-22-9.8-22-22v-6c0-8.8 7.2-16 16-16z' fill='%23D4A574'/></svg>">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body class="page-involvement-form">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">AJ</div>
+        <div>
+          <div class="logo-text">The Alabaster Jar</div>
+          <div class="logo-tagline">Being the fragrance of Christ</div>
+        </div>
+      </a>
+
+      <button class="mobile-menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav">
+        <ul class="nav-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><a href="cyber-intelligence.html">Cyber Intelligence</a></li>
+          <li><a href="storefront.html">Book House</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="get-involved.html" class="active">Get Involved</a></li>
+        </ul>
+        <a href="donate.html" class="nav-cta">Give</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero involvement-form-hero" style="position: relative; overflow: hidden;">
+    <div class="hero-bg-image"
+      style="background-image: url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2000&auto=format&fit=crop'); opacity: 1; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center;">
+    </div>
+    <div class="hero-overlay involvement-form-hero-overlay"></div>
+    <div class="container involvement-form-hero-content" style="position: relative; z-index: 2;">
+      <span class="hero-eyebrow involvement-form-eyebrow">Application Form</span>
+      <h1 style="color: white; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);">Take Your Next Step</h1>
+      <p class="lead" style="color: rgba(255, 255, 255, 0.95); text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);">Tell us how you would like to serve, pray, partner, or advocate, and our team will connect you with the right next step.</p>
+      <div class="involvement-chip-row">
+        <span class="involvement-chip">Volunteer</span>
+        <span class="involvement-chip">Pray</span>
+        <span class="involvement-chip">Partner</span>
+        <span class="involvement-chip">Advocate</span>
+      </div>
+    </div>
+    <div class="involvement-form-hero-fade"></div>
+  </section>
+
+  <section class="section involvement-form-section">
+    <div class="container">
+      <div class="involvement-form-layout">
+        <div class="fade-in">
+          <div class="interest-prefill-banner">
+            <span class="interest-prefill-kicker">Selected pathway</span>
+            <strong data-interest-label>Choose your pathway</strong>
+          </div>
+
+          <form class="card involvement-form-card" data-validate data-interest-form novalidate>
+            <div class="card-body">
+              <h2>Get Involved Form</h2>
+              <p class="text-muted">Share a few details below and we will route your submission to the right team.</p>
+
+              <div class="interest-form-success" data-form-success hidden>
+                <h4>Thank you for reaching out.</h4>
+                <p data-success-copy class="mb-0">Our team will review your interest form and follow up soon.</p>
+              </div>
+
+              <div class="interest-form-error" data-form-error hidden>
+                <h4>We could not send your form yet.</h4>
+                <p data-error-copy class="mb-0">Please try again in a moment.</p>
+              </div>
+
+              <div class="grid grid-2" style="gap: var(--space-sm);">
+                <div class="form-group">
+                  <label class="form-label" for="first-name">First Name *</label>
+                  <input id="first-name" name="firstName" type="text" class="form-input" placeholder="First name" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="last-name">Last Name *</label>
+                  <input id="last-name" name="lastName" type="text" class="form-input" placeholder="Last name" required>
+                </div>
+              </div>
+
+              <div class="grid grid-2" style="gap: var(--space-sm);">
+                <div class="form-group">
+                  <label class="form-label" for="email">Email Address *</label>
+                  <input id="email" name="email" type="email" class="form-input" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="phone">Phone Number</label>
+                  <input id="phone" name="phone" type="tel" class="form-input" placeholder="(123) 456-7890">
+                </div>
+              </div>
+
+              <div class="grid grid-2" style="gap: var(--space-sm);">
+                <div class="form-group">
+                  <label class="form-label" for="location">City / State *</label>
+                  <input id="location" name="location" type="text" class="form-input" placeholder="City, State" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="organization">Church / Organization</label>
+                  <input id="organization" name="organization" type="text" class="form-input" placeholder="Optional">
+                </div>
+              </div>
+
+              <div class="grid grid-2" style="gap: var(--space-sm);">
+                <div class="form-group">
+                  <label class="form-label" for="interest-type">How would you like to get involved? *</label>
+                  <select id="interest-type" name="interest" class="form-select" data-interest-select required>
+                    <option value="">Select an option...</option>
+                    <option value="volunteer">Volunteer</option>
+                    <option value="pray">Prayer Network</option>
+                    <option value="partner">Partnership</option>
+                    <option value="advocate">Advocacy</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="availability">Availability *</label>
+                  <select id="availability" name="availability" class="form-select" required>
+                    <option value="">Select availability...</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="biweekly">Bi-weekly</option>
+                    <option value="monthly">Monthly</option>
+                    <option value="seasonal">Seasonal / Event-based</option>
+                    <option value="flexible">Flexible</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="skills">Skills, experience, or resources you would like to offer</label>
+                <textarea id="skills" name="skills" class="form-textarea" placeholder="Tell us about any experience, passions, prayer focus, community connections, or professional skills you would like to share."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="message">Why are you interested in this pathway? *</label>
+                <textarea id="message" name="message" class="form-textarea" placeholder="Share your heart, any questions you have, and how you hope to get involved." required></textarea>
+              </div>
+
+              <div class="interest-check-row">
+                <label class="interest-check-option">
+                  <input type="checkbox" name="updates">
+                  <span>I would like to receive future updates and opportunities.</span>
+                </label>
+                <label class="interest-check-option">
+                  <input type="checkbox" name="remote">
+                  <span>I am open to both local and remote opportunities.</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg" data-submit-button style="width: 100%;">Submit Interest Form</button>
+              <p class="interest-submit-note">A team member will follow up after reviewing your submission.</p>
+            </div>
+          </form>
+        </div>
+
+        <aside class="fade-in involvement-side-column">
+          <div class="interest-side-panel">
+            <span class="interest-side-kicker">Pathway overview</span>
+            <h3>Find where you can make the biggest impact.</h3>
+            <p data-interest-copy>Select a pathway to see a tailored description here. Each option routes your form to the right team.</p>
+
+            <div class="interest-quick-grid">
+              <a href="involvement-form.html?interest=volunteer" class="interest-quick-link" data-interest-link="volunteer">Volunteer</a>
+              <a href="involvement-form.html?interest=pray" class="interest-quick-link" data-interest-link="pray">Pray</a>
+              <a href="involvement-form.html?interest=partner" class="interest-quick-link" data-interest-link="partner">Partner</a>
+              <a href="involvement-form.html?interest=advocate" class="interest-quick-link" data-interest-link="advocate">Advocate</a>
+            </div>
+
+            <div class="interest-side-card">
+              <h4>What happens next</h4>
+              <ul class="check-list">
+                <li>Your submission is reviewed by the appropriate team lead.</li>
+                <li>We reach out with next steps, questions, or available opportunities.</li>
+                <li>You receive guidance for onboarding, prayer updates, or partnership planning.</li>
+              </ul>
+            </div>
+
+            <div class="interest-side-card">
+              <h4>Not sure which option fits?</h4>
+              <p class="mb-0">Choose the closest match. You can explain the details in the message field, and we will route it internally if needed.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alabaster">
+    <div class="container">
+      <div class="grid grid-3" style="gap: var(--space-lg);">
+        <div class="card fade-in">
+          <div class="card-body">
+            <h3>Volunteer</h3>
+            <p>Serve with your time, skills, mentoring, administration, events, or digital support.</p>
+          </div>
+        </div>
+        <div class="card fade-in">
+          <div class="card-body">
+            <h3>Prayer</h3>
+            <p>Stand in prayer for rescue operations, survivors, wisdom, protection, and long-term restoration.</p>
+          </div>
+        </div>
+        <div class="card fade-in">
+          <div class="card-body">
+            <h3>Partner or Advocate</h3>
+            <p>Mobilize your church, business, school, or community to bring awareness and strategic support.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">
+            <div class="logo-icon">AJ</div>
+            <div>
+              <div class="logo-text">The Alabaster Jar</div>
+            </div>
+          </a>
+          <p>A 501(c)(3) international nonprofit organization working to end human trafficking and restore survivors
+            through the healing love of Christ.</p>
+        </div>
+
+        <div class="footer-nav">
+          <h4>About</h4>
+          <ul>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="about.html#mission">Mission &amp; Vision</a></li>
+            <li><a href="about.html#values">Core Values</a></li>
+                      <li><a href="leadership.html">Leadership</a></li>
+</ul>
+        </div>
+
+        <div class="footer-nav">
+          <h4>Programs</h4>
+          <ul>
+            <li><a href="cyber-intelligence.html">Cyber Intelligence</a></li>
+            <li><a href="programs.html#rescue">Rescue &amp; Recovery</a></li>
+            <li><a href="programs.html#restoration">Restoration</a></li>
+            <li><a href="storefront.html">Book House</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav">
+          <h4>Get Involved</h4>
+          <ul>
+            <li><a href="donate.html">Donate</a></li>
+            <li><a href="get-involved.html#volunteer">Volunteer</a></li>
+            <li><a href="get-involved.html#partner">Partner With Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 The Alabaster Jar. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook">f</a>
+          <a href="#" class="social-link" aria-label="Instagram">ig</a>
+          <a href="#" class="social-link" aria-label="Twitter">x</a>
+          <a href="#" class="social-link" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+
+</html>
